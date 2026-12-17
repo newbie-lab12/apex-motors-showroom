@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX MOTORS — Showroom Ô Tô 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#overview" class="brand" aria-label="APEX MOTORS">
+        <span class="brand-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        APEX MOTORS
+      </a>
+
+      <nav aria-label="Menu chính">
+        <ul class="nav-links">
+          <li><a href="#overview" data-i18n="navHome">Trang Chủ</a></li>
+          <li class="nav-has-drop">
+            <a href="#inventory" data-i18n="navModels">Các Dòng Xe ▾</a>
+            <div class="nav-dropdown" id="navModelsDropdown"></div>
+          </li>
+          <li><a href="#exploded" data-i18n="navExploded">Tháo Rời Linh Kiện</a></li>
+          <li><a href="#configurator" data-i18n="navPaint">Sơn Màu Xe</a></li>
+          <li><a href="#finance" data-i18n="navFinance">Dự Toán</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Chuyển ngôn ngữ Tiếng Việt / English"><span>VI</span><span class="muted-lang">/ EN</span></button>
+        <div class="u447-wrap" title="Chuyển chế độ Sáng / Tối">
+          <button type="button" class="u447-b" id="themeToggle" role="switch" aria-checked="false" aria-label="Chuyển giao diện Sáng / Tối">
+            <span class="u447-sky"></span>
+            <span class="u447-ngt"></span>
+            <svg class="u447-sr" viewBox="0 0 90 58" aria-hidden="true"><path d="M14 9Q14 14 19 14Q14 14 14 19Q14 14 9 14Q14 14 14 9Z"/><path d="M42 6Q42 10 46 10Q42 10 42 14Q42 10 38 10Q42 10 42 6Z"/><path d="M28 31Q28 35 32 35Q28 35 28 39Q28 35 24 35Q28 35 28 31Z"/><path d="M60 23Q60 26 63 26Q60 26 60 29Q60 26 57 26Q60 26 60 23Z"/><circle cx="7" cy="31" r="1.3"/><circle cx="50" cy="42" r="1.1"/><circle cx="68" cy="10" r="1.3"/><circle cx="36" cy="51" r="1"/><circle cx="76" cy="38" r="1"/></svg>
+            <span class="u447-halo"><i></i><i></i><i></i></span>
+            <svg class="u447-cl" viewBox="0 0 136 68" aria-hidden="true"><g fill="#CFE7FF"><circle cx="34" cy="46" r="18"/><circle cx="58" cy="36" r="20"/><circle cx="86" cy="40" r="18"/><circle cx="110" cy="28" r="21"/><circle cx="132" cy="40" r="18"/></g><g fill="#FFFFFF"><circle cx="22" cy="60" r="16"/><circle cx="46" cy="52" r="18"/><circle cx="74" cy="56" r="18"/><circle cx="98" cy="46" r="19"/><circle cx="124" cy="54" r="19"/></g></svg>
+            <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
+          </button>
+        </div>
+        <button type="button" class="icon-pill" id="favFilterBtn" title="Xem xe yêu thích">
+          <span>♥</span>
+          <span class="badge-count" id="favCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" data-open-booking="" data-i18n="navBook">Đặt Lái Thử</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#overview" data-i18n="navHome">Trang Chủ</a>
+    <a href="#inventory" data-i18n="invKicker">Các Dòng Xe</a>
+    <a href="#exploded" data-i18n="navExploded">Tháo Rời Linh Kiện</a>
+    <a href="#configurator" data-i18n="navPaint">Sơn Màu Xe</a>
+    <a href="#finance" data-i18n="navFinance">Dự Toán</a>
+    <button type="button" class="btn btn-ghost btn-sm" id="mobileLangToggle" style="margin-top:6px;">Switch to English (EN)</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="mobileThemeToggle">Chuyển Giao Diện Tối</button>
+    <button type="button" class="btn btn-primary btn-sm" data-open-booking="" data-i18n="navBook">Đặt Lái Thử</button>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="overview" class="hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=2000&q=85" alt="Porsche Taycan 2026 tại APEX MOTORS">
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker" data-i18n="heroKicker">Showroom 2026 · Bộ Sưu Tập 8 Dòng Xe</span>
+        <h1 class="hero-title">Porsche Taycan 2026</h1>
+        <p class="hero-tagline" data-i18n="heroTagline">Bố cục tinh gọn, đổi màu sơn hài hòa trên thân xe và xem tháo rời 6 cụm linh kiện chi tiết cho tất cả 8 dòng xe trưng bày.</p>
+        <div class="hero-bottom">
+          <div class="hero-specs">
+            <div class="spec-item"><span class="spec-value">2.4 s</span><span class="spec-label">0–100 km/h</span></div>
+            <div class="spec-item"><span class="spec-value">678 km</span><span class="spec-label" data-i18n="specRangeLbl">Tầm Hoạt Động</span></div>
+            <div class="spec-item"><span class="spec-value">938 hp</span><span class="spec-label" data-i18n="specPowerLbl">Công Suất</span></div>
+          </div>
+          <div class="hero-actions">
+            <a href="#exploded" class="btn btn-ghost" data-i18n="btnInspect">Tháo Rời Linh Kiện</a>
+            <button type="button" class="btn btn-primary" data-open-booking="Porsche Taycan Turbo S 2026" data-i18n="navBook">Đặt Lái Thử</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inventory -->
+    <section id="inventory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker" data-i18n="invKicker">Các Dòng Xe</p>
+            <h2 class="section-title" data-i18n="invTitle">Danh Mục Xe Trưng Bày</h2>
+          </div>
+          <p class="section-sub" data-i18n="invSub">Nhấp vào từng mẫu để xem chi tiết, so sánh hoặc mở thẳng bản vẽ tháo rời linh kiện &amp; phòng sơn của chiếc xe đó.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryPills">
+            <button type="button" class="pill-btn active" data-cat="all" data-i18n="catAll">Tất Cả</button>
+            <button type="button" class="pill-btn" data-cat="ev" data-i18n="catEv">Xe Điện EV</button>
+            <button type="button" class="pill-btn" data-cat="sport" data-i18n="catSport">Thể Thao</button>
+            <button type="button" class="pill-btn" data-cat="supercar" data-i18n="catSuper">Siêu Xe</button>
+            <button type="button" class="pill-btn" data-cat="luxury" data-i18n="catLux">Sedan Sang</button>
+            <button type="button" class="pill-btn" data-cat="suv" data-i18n="catSuv">SUV Sang</button>
+          </div>
+          <div class="filter-controls">
+            <input type="search" id="searchInput" class="input-pill" placeholder="Tìm dòng xe...">
+            <select id="brandSelect" class="select-pill" aria-label="Brand filter"></select>
+            <select id="sortSelect" class="select-pill" aria-label="Sort">
+              <option value="featured" data-i18n="sortFeat">Nổi bật</option>
+              <option value="price-asc" data-i18n="sortAsc">Giá thấp → cao</option>
+              <option value="price-desc" data-i18n="sortDesc">Giá cao → thấp</option>
+              <option value="power-desc" data-i18n="sortPow">Công suất mạnh nhất</option>
+              <option value="accel-asc" data-i18n="sortAcc">Tăng tốc nhanh nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="resultCount"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn" data-i18n="resetBtn">Đặt lại</button>
+        </div>
+
+        <div class="car-grid" id="carGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8-Car Disassembly Inspector -->
+    <section id="exploded" class="section section--band">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker" data-i18n="expKicker">Cấu Tạo Kỹ Thuật — Hỗ Trợ Cả 8 Dòng Xe</p>
+            <h2 class="section-title" data-i18n="expTitle">Tháo Rời Linh Kiện Chi Tiết</h2>
+          </div>
+          <p class="section-sub" data-i18n="expSub">Chọn bất kỳ mẫu xe nào để xem bóc tách 6 cụm chính theo đúng ảnh xe thật, mã linh kiện OEM và sơ đồ cấu tạo chi tiết.</p>
+        </div>
+
+        <div class="car-selector-strip" id="inspCarStrip"></div>
+
+        <div class="inspector-grid">
+          <div class="inspector-stage-card">
+            <div class="inspector-toolbar">
+              <div class="preset-group">
+                <button type="button" class="preset-btn active" data-insp-mode="real" data-i18n="tabReal">Bóc tách trên xe thực tế</button>
+                <button type="button" class="preset-btn" data-insp-mode="exploded" data-i18n="tabExploded">Tách lớp 3D</button>
+                <button type="button" class="preset-btn" data-insp-mode="cutaway" data-i18n="tabCutaway">Mặt cắt kỹ thuật</button>
+              </div>
+              <div class="preset-group">
+                <div class="zoom-controls">
+                  <button type="button" class="zoom-step-btn" id="zoomOutBtn" aria-label="Thu nhỏ">−</button>
+                  <span class="zoom-readout" id="zoomReadout">100%</span>
+                  <button type="button" class="zoom-step-btn" id="zoomInBtn" aria-label="Phóng to">+</button>
+                </div>
+                <button type="button" class="preset-btn" id="toggleZoomBtn">Soi Cận Cảnh</button>
+              </div>
+            </div>
+
+            <div class="cutaway-viewport" id="cutawayViewport">
+              <div class="cutaway-stage-inner" id="cutawayStageInner">
+                <canvas class="cutaway-canvas" id="cutawayCanvas" aria-label="Bóc tách linh kiện chi tiết từng mẫu xe"></canvas>
+                <div class="hotspot-layer" id="hotspotLayer"></div>
+              </div>
+              <span class="zoom-hint" id="zoomHint">Kéo chuột để di chuyển · Cuộn để thu phóng</span>
+            </div>
+
+            <div class="inspector-color-bar">
+              <span class="inspector-color-label" data-i18n="paintDirect">Sơn Màu Trực Tiếp</span>
+              <div class="mini-swatches" id="inspectorSwatches"></div>
+            </div>
+          </div>
+
+          <aside class="inspector-sidebar">
+            <div class="insp-car-banner">
+              <div class="brand-pill-lg" id="inspCarLogo"></div>
+              <div>
+                <h4 id="inspCarName">Porsche Taycan Turbo S 2026</h4>
+                <p id="inspCarPrice">8.600.000.000 VNĐ</p>
+              </div>
+            </div>
+
+            <div class="part-detail-card">
+              <div>
+                <span class="part-code-pill" id="partCodeBadge">CỤM 01 / 06</span>
+                <h3 class="part-detail-title" id="partTitle">Động Cơ &amp; Truyền Động</h3>
+              </div>
+              <div class="part-schematic-row">
+                <div class="part-schematic-box" id="partSchematicBox"></div>
+                <div class="part-oem-meta" id="partOemMeta"></div>
+              </div>
+              <div class="part-detail-stats" id="partStats"></div>
+              <p class="part-detail-desc" id="partDesc"></p>
+              <div class="subparts-list" id="partSubList"></div>
+            </div>
+
+            <div>
+              <div class="panel-label" style="margin-bottom:8px;">
+                <span data-i18n="sixGroups">6 Cụm Linh Kiện Chính</span>
+                <span data-i18n="clickToInspect">Nhấp để soi</span>
+              </div>
+              <div class="parts-grid-6" id="partsChecklist"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VW-Style Car Color Showcase & Gallery -->
+    <section id="configurator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker" data-i18n="cfgKicker">Phòng Sơn Studio 2026</p>
+            <h2 class="section-title" data-i18n="cfgTitle">Bảng Màu Xe &amp; Tùy Chỉnh</h2>
+          </div>
+          <p class="section-sub" data-i18n="cfgSub">Chọn mẫu xe rồi nhấp trực tiếp vào từng ảnh thu nhỏ màu xe hoặc chấm tròn phía dưới để xem trực quan mọi màu sơn ngoại thất.</p>
+        </div>
+
+        <div class="car-selector-strip" id="cfgCarStrip"></div>
+
+        <div class="vw-showcase-grid">
+          <!-- Left: Main Car Stage + Color-Variant Car Thumbnails + Dots -->
+          <div class="vw-gallery-col">
+            <div class="vw-main-stage is-light-studio" id="paintCanvasWrap">
+              <canvas id="paintCarCanvas" aria-label="Ảnh xe màu sơn ngoại thất"></canvas>
+              <button type="button" class="vw-expand-btn" id="expandCarBtn" aria-label="Phóng to ảnh xe">⤢</button>
+              <div class="vw-active-color-pill">
+                <span class="paint-chip" id="paintChip"></span>
+                <span id="paintName">Ametrin Burgundy Metallic</span>
+              </div>
+            </div>
+
+            <div class="vw-thumb-strip" id="swatchRow" aria-label="Ảnh thu nhỏ các màu xe"></div>
+            <div class="vw-dots-row" id="vwDotsRow" aria-label="Chuyển màu xe"></div>
+          </div>
+
+          <!-- Right: Clean VW Dealership Info, Price List & CTAs -->
+          <div class="vw-info-col">
+            <div class="vw-title-row">
+              <span class="brand-pill-lg" id="cfgBrandLogo"></span>
+              <div>
+                <h3 id="cfgBrandTitle">Porsche Taycan Turbo S</h3>
+                <span class="paint-code" id="trimBadge">Thuần điện 800V · AWD</span>
+              </div>
+            </div>
+            <div class="vw-short-rule"></div>
+
+            <div class="vw-price-hero" id="configPrice">8.690.000.000<sup>VNĐ</sup></div>
+
+            <div class="vw-price-bar" id="vwPriceBarTitle">BẢNG GIÁ &amp; CẤU HÌNH XE</div>
+            <ul class="vw-price-list">
+              <li><span id="vwBaseLabel">Giá tiêu chuẩn hãng</span><strong id="vwBasePrice">8.600.000.000 VNĐ</strong></li>
+              <li><span id="paintCode">Màu sơn: Đỏ Rượu Ametrin</span><strong id="paintDelta">+90.000.000 VNĐ</strong></li>
+            </ul>
+
+            <div class="vw-options-compact">
+              <div class="panel-block">
+                <div class="panel-label"><span data-i18n="finishLbl">Bề Mặt Sơn</span></div>
+                <div class="wheel-row">
+                  <button type="button" class="finish-btn active" data-finish="gloss" data-i18n="glossBtn">Bóng Kim Loại (Gloss)</button>
+                  <button type="button" class="finish-btn" data-finish="satin" data-i18n="satinBtn">Sơn Mờ (+40.000.000 VNĐ)</button>
+                </div>
+              </div>
+              <div class="panel-block">
+                <div class="panel-label"><span data-i18n="wheelLbl">Bộ Mâm Xe</span></div>
+                <div class="wheel-row" id="wheelRow"></div>
+              </div>
+            </div>
+
+            <div class="config-specs">
+              <div class="mini-spec"><strong id="specAccel">2.4 s</strong><span>0–100 km/h</span></div>
+              <div class="mini-spec"><strong id="specRange">678 km WLTP</strong><span data-i18n="rangeShort">Tầm chạy</span></div>
+              <div class="mini-spec"><strong id="specPower">938 hp</strong><span data-i18n="powerShort">Công suất</span></div>
+            </div>
+
+            <div class="vw-promo-strip">
+              <strong data-i18n="promoTitle">ƯU ĐÃI &amp; CHÍNH SÁCH SHOWROOM</strong>
+              <span data-i18n="promoSub">Hỗ trợ vay đến 80% · Giao xe kín toàn quốc · Bảo hành chính hãng.</span>
+            </div>
+
+            <div class="vw-cta-row">
+              <button type="button" class="btn btn-ghost" id="sendToFinanceBtn" data-i18n="btnCalcFin">Báo Giá Lăn Bánh</button>
+              <button type="button" class="btn btn-primary" id="bookConfigBtn" data-i18n="navBook">Đặt Lái Thử</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finance Calculator -->
+    <section id="finance" class="section section--band">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker" data-i18n="finKicker">Tài Chính Minh Bạch</p>
+            <h2 class="section-title" data-i18n="finTitle">Dự Toán Lăn Bánh &amp; Trả Góp</h2>
+          </div>
+          <p class="section-sub" data-i18n="finSub">Tự động miễn lệ phí trước bạ cho xe điện EV và hiển thị chi tiết số tiền lăn bánh &amp; trả góp hàng tháng.</p>
+        </div>
+
+        <div class="finance-box">
+          <div class="slider-group">
+            <div class="slider-item">
+              <div class="slider-head"><span data-i18n="finModelLbl">Mẫu Xe Dự Toán</span><strong id="finCarPriceLabel">8.600.000.000 VNĐ</strong></div>
+              <select id="finCarSelect" class="select-pill" style="width:100%;border-radius:10px;"></select>
+            </div>
+            <div class="slider-item">
+              <div class="slider-head"><span data-i18n="finRegionLbl">Khu Vực Đăng Ký</span><span data-i18n="finTaxLbl">Thuế &amp; Biển</span></div>
+              <select id="finCity" class="select-pill" style="width:100%;border-radius:10px;">
+                <option value="hcm" data-i18n="cityHcm">TP. Hồ Chí Minh (Trước bạ 10% · Biển 20.000.000 VNĐ)</option>
+                <option value="hn" data-i18n="cityHn">Hà Nội (Trước bạ 12% · Biển 20.000.000 VNĐ)</option>
+                <option value="other" data-i18n="cityOther">Tỉnh / TP Khác (Trước bạ 10% · Biển 2.000.000 VNĐ)</option>
+              </select>
+            </div>
+            <div class="slider-item">
+              <div class="slider-head"><span data-i18n="finDownLbl">Trả Trước</span><strong id="finDownLabel">30%</strong></div>
+              <input type="range" id="finDown" min="20" max="70" step="5" value="30">
+            </div>
+            <div class="slider-item">
+              <div class="slider-head"><span data-i18n="finTermLbl">Thời Hạn Vay</span><strong id="finTermLabel">60 tháng</strong></div>
+              <input type="range" id="finTerm" min="12" max="84" step="12" value="60">
+            </div>
+            <div class="slider-item">
+              <div class="slider-head"><span data-i18n="finRateLbl">Lãi Suất Ước Tính</span><strong id="finRateLabel">7.5%/năm</strong></div>
+              <input type="range" id="finRate" min="5" max="12" step="0.5" value="7.5">
+            </div>
+          </div>
+
+          <div class="finance-result">
+            <span class="price-tag" data-i18n="finMonthlyLbl">Ước Tính Hàng Tháng</span>
+            <div class="finance-monthly" id="finMonthly">120.979.000 VNĐ / tháng</div>
+            <div class="finance-row total-row"><span data-i18n="finOnRoadLbl">Tổng giá lăn bánh ước tính</span><strong id="finOnRoad">8.625.000.000 VNĐ</strong></div>
+            <div class="finance-row"><span data-i18n="finUpfrontLbl">Chuẩn bị ban đầu</span><strong id="finDownAmt">2.587.500.000 VNĐ</strong></div>
+            <div class="finance-row"><span data-i18n="finLoanLbl">Khoản vay ngân hàng</span><strong id="finLoanAmt">6.037.500.000 VNĐ</strong></div>
+            <button type="button" class="btn btn-primary" id="finConsultBtn" style="margin-top:6px;" data-i18n="finBtn">Nhận Bảng Tính Chi Tiết</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="minimal-footer">
+    <div class="container minimal-footer-inner">
+      <span>© 2026 APEX MOTORS</span>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Fullscreen Car Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><h3 id="lightboxTitle">Xem Ảnh Lớn</h3><p class="modal-sub" id="lightboxSub"></p></div>
+        <button type="button" class="icon-close" data-close-modal="lightboxModal" aria-label="Close">✕</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <!-- Compare Bar -->
+  <div class="compare-bar" id="compareBar">
+    <div class="compare-chips" id="compareChips"></div>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button type="button" class="btn btn-ghost btn-sm" id="clearCompareBtn" data-i18n="cmpClear">Xóa</button>
+      <button type="button" class="btn btn-primary btn-sm" id="openCompareBtn" data-i18n="cmpNow">So Sánh</button>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div><h3 data-i18n="cmpTitle">So Sánh Thông Số Xe</h3><p class="modal-sub" data-i18n="cmpSub">Thông số nổi bật nhất được tô màu xanh.</p></div>
+        <button type="button" class="icon-close" data-close-modal="compareModal" aria-label="Close">✕</button>
+      </div>
+      <div id="compareTableWrap" style="overflow-x:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Car Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <div><h3 id="detailTitle">Chi Tiết Xe</h3><p class="modal-sub" id="detailSubtitle"></p></div>
+        <button type="button" class="icon-close" data-close-modal="detailModal" aria-label="Close">✕</button>
+      </div>
+      <img id="detailImg" src="" alt="" style="width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:14px;">
+      <p id="detailDesc" style="font-size:0.88rem;color:var(--muted);"></p>
+      <div class="detail-specs-grid" id="detailSpecs"></div>
+      <div class="tag-list" id="detailTags"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button type="button" class="btn btn-ghost" id="detailFinanceBtn" data-i18n="btnCalcFin">Tính Trả Góp</button>
+        <button type="button" class="btn btn-primary" id="detailBookBtn" data-i18n="navBook">Đặt Lái Thử</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h3 data-i18n="bookTitle">Đặt Lịch Lái Thử</h3><p class="modal-sub" id="modalConfigSummary">Porsche Taycan Turbo S</p></div>
+        <button type="button" class="icon-close" data-close-modal="bookingModal" aria-label="Close">✕</button>
+      </div>
+      <form class="form-stack" id="bookingForm">
+        <div class="field"><label for="guestCar" data-i18n="bookCarLbl">Mẫu Xe Quan Tâm</label><input id="guestCar" type="text" required></div>
+        <div class="form-row-2">
+          <div class="field"><label for="guestName" data-i18n="bookNameLbl">Họ &amp; Tên</label><input id="guestName" type="text" placeholder="Nguyễn Minh Quân" required></div>
+          <div class="field"><label for="guestPhone" data-i18n="bookPhoneLbl">Số Điện Thoại</label><input id="guestPhone" type="tel" placeholder="0901 234 567" required></div>
+        </div>
+        <div class="form-row-2">
+          <div class="field"><label for="guestDate" data-i18n="bookDateLbl">Ngày Hẹn</label><input id="guestDate" type="date" required></div>
+          <div class="field"><label for="guestSlot" data-i18n="bookSlotLbl">Khung Giờ</label><select id="guestSlot"><option>09:00 – 11:00</option><option>14:00 – 16:00</option><option>16:30 – 18:30</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;margin-top:4px;" data-i18n="bookSubmit">Xác Nhận Lịch Hẹn</button>
+      </form>
+      <div class="modal-status" id="modalStatus">
+        <div class="status-check">✓</div>
+        <h3 data-i18n="bookDoneTitle">Đã Tiếp Nhận Lịch Hẹn</h3>
+        <p class="modal-sub" id="statusDetail"></p>
+        <button type="button" class="btn btn-ghost" data-close-modal="bookingModal" style="width:100%;margin-top:6px;" data-i18n="closeBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
