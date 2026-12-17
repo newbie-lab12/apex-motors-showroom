@@ -352,7 +352,7 @@ window.SHOWROOM_DATA = {
       range: "14.2 L / 100 km",
       warranty: "7 năm bảo dưỡng chính hãng",
       img: "assets/cars/ferrari.jpg",
-      paintConfig: { type: "red", skipRect: [0, 0, 0.21, 0.56], maxY: 0.82 },
+      paintConfig: { type: "red", skipRect: [0, 0, 0.21, 0.56], maxY: 0.85 },
       pins: {
         engine: { x: 74, y: 57 },
         cockpit: { x: 47, y: 50 },
@@ -502,6 +502,7 @@ window.SHOWROOM_DATA = {
     original: {
       name: "Màu Nguyên Bản Hãng",
       short: "Nguyên Bản",
+      shortEn: "Factory OEM",
       code: "OEM · Màu Gốc",
       deltaVND: 0,
       base: "#64748B",
@@ -511,6 +512,7 @@ window.SHOWROOM_DATA = {
     ametrin: {
       name: "Ametrin Burgundy Metallic",
       short: "Đỏ Rượu Ametrin",
+      shortEn: "Ametrin Red",
       code: "AM-88 · Ánh Kim Sâu",
       deltaVND: 90000000,
       base: "#5E1E35",
@@ -520,6 +522,7 @@ window.SHOWROOM_DATA = {
     rosso: {
       name: "Rosso Fiorano Metallic",
       short: "Đỏ Fiorano",
+      shortEn: "Rosso Fiorano",
       code: "RF-01 · Đỏ Đậm Ánh Kim",
       deltaVND: 65000000,
       base: "#8A1C24",
@@ -529,6 +532,7 @@ window.SHOWROOM_DATA = {
     sapphire: {
       name: "Gentian Blue Metallic",
       short: "Xanh Gentian",
+      shortEn: "Gentian Blue",
       code: "GB-16 · Xanh Navy Sâu",
       deltaVND: 60000000,
       base: "#1B365D",
@@ -538,6 +542,7 @@ window.SHOWROOM_DATA = {
     emerald: {
       name: "British Racing Green",
       short: "Xanh Lục Bảo",
+      shortEn: "Racing Green",
       code: "BRG-9 · Xanh Rêu Sâu",
       deltaVND: 95000000,
       base: "#163F33",
@@ -547,6 +552,7 @@ window.SHOWROOM_DATA = {
     amber: {
       name: "Champagne Quartz Metallic",
       short: "Vàng Champagne",
+      shortEn: "Champagne",
       code: "CQ-24 · Đồng Ánh Kim",
       deltaVND: 85000000,
       base: "#8C7456",
@@ -556,6 +562,7 @@ window.SHOWROOM_DATA = {
     platinum: {
       name: "GT Platinum Silver",
       short: "Bạc Bạch Kim",
+      shortEn: "GT Silver",
       code: "PS-07 · Bạc Kim Loại",
       deltaVND: 45000000,
       base: "#9AA4B2",
@@ -565,6 +572,7 @@ window.SHOWROOM_DATA = {
     obsidian: {
       name: "Jet Black Metallic",
       short: "Đen Obsidian",
+      shortEn: "Jet Black",
       code: "OB-00 · Đen Ánh Kim",
       deltaVND: 70000000,
       base: "#1C1E24",
@@ -574,7 +582,7 @@ window.SHOWROOM_DATA = {
   },
 
   WHEELS: [
-    { id: "aero20", name: "Mâm 20\" Aero Tiêu Chuẩn", deltaVND: 0 },
-    { id: "mission21", name: "Mâm 21\" Forged Sport", deltaVND: 120000000 }
+    { id: "aero20", name: "Mâm 20\" Aero Tiêu Chuẩn", nameEn: "20\" Aero Standard", deltaVND: 0 },
+    { id: "mission21", name: "Mâm 21\" Forged Sport", nameEn: "21\" Forged Sport", deltaVND: 120000000 }
   ]
 };

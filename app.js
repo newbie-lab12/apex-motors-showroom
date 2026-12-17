@@ -6,6 +6,12 @@
   // 0. BILINGUAL STATE (VI / EN)
   let currentLang = localStorage.getItem("apex_lang") || "vi";
   const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
+  const catLabelOf = (car) => {
+    const map = { ev: "catEv", sport: "catSport", supercar: "catSuper", luxury: "catLux", suv: "catSuv" };
+    return t(map[car.cat]) || car.catLabel;
+  };
+  const paintShortOf = (p) => (currentLang === "en" && p.shortEn) ? p.shortEn : p.short;
+  const wheelNameOf = (w) => (currentLang === "en" && w.nameEn) ? w.nameEn : w.name;
 
   const langToggleBtn = document.getElementById("langToggle");
   const mobileLangToggleBtn = document.getElementById("mobileLangToggle");
@@ -43,6 +49,8 @@
     finCarSelect.value = savedFin;
 
     renderWheelButtons();
+    renderPaintLabels();
+    applyTheme(localStorage.getItem("apex_theme") || "light");
     renderCars();
     renderInspector();
     renderConfig();
@@ -157,7 +165,7 @@
             </div>
           </div>
           <div class="car-body">
-            <div class="car-brand-row">${getLogo(c.brand)}<span class="car-brand">${c.brand} · ${c.catLabel}</span></div>
+            <div class="car-brand-row">${getLogo(c.brand)}<span class="car-brand">${c.brand} · ${catLabelOf(c)}</span></div>
             <h3 class="car-name">${c.name}</h3>
             <div class="car-price">${fmtVND(c.priceVND)}</div>
             <div class="car-brief">${c.power} hp · 0–100: ${c.accel}s · ${c.topSpeed} km/h</div>
@@ -680,10 +688,23 @@
     <button type="button" class="vw-dot ${key === cfgPaint ? "active" : ""}" data-color="${key}" aria-label="${PAINTS[key].name}"></button>`
   ).join("");
 
+  function renderPaintLabels() {
+    inspectorSwatches.querySelectorAll("[data-insp-paint]").forEach(btn => {
+      const p = PAINTS[btn.dataset.inspPaint];
+      const lbl = btn.querySelector("span:last-child");
+      if (p && lbl) lbl.textContent = paintShortOf(p);
+    });
+    swatchRow.querySelectorAll("[data-color]").forEach(btn => {
+      const p = PAINTS[btn.dataset.color];
+      const cap = btn.querySelector(".vw-thumb-cap");
+      if (p && cap) cap.textContent = paintShortOf(p);
+    });
+  }
+
   function renderWheelButtons() {
     wheelRow.innerHTML = WHEELS.map(w => `
       <button type="button" class="wheel-btn ${w.id === cfgWheel ? "active" : ""}" data-wheel="${w.id}">
-        <strong>${w.name}</strong>
+        <strong>${wheelNameOf(w)}</strong>
         <span>${w.deltaVND ? `+${fmtVND(w.deltaVND)}` : t("wheelStd")}</span>
       </button>`).join("");
   }
@@ -731,7 +752,7 @@
     document.getElementById("cfgBrandTitle").textContent = `${car.brand} ${car.name}`;
     document.getElementById("paintChip").style.background = paint.swatchBg;
     document.getElementById("paintName").textContent = `${paint.name}${cfgFinish === "satin" && cfgPaint !== "original" ? " · Satin" : ""}`;
-    document.getElementById("paintCode").textContent = `${currentLang === "en" ? "Exterior Paint" : "Màu sơn"}: ${paint.short}`;
+    document.getElementById("paintCode").textContent = `${currentLang === "en" ? "Exterior Paint" : "Màu sơn"}: ${paintShortOf(paint)}`;
     document.getElementById("paintDelta").textContent = paint.deltaVND ? `+${fmtVND(paint.deltaVND)}` : t("factoryColor");
     document.getElementById("trimBadge").textContent = car.powertrain;
     document.getElementById("vwPriceBarTitle").textContent = `${currentLang === "en" ? "PRICE & SPEC SUMMARY" : "BẢNG GIÁ XE"} ${car.brand.toUpperCase()} ${car.name.toUpperCase()}`;
@@ -810,7 +831,11 @@
 
   // 7. COMPARE & MODALS
   function renderCompareBar() {
-    if (!compareList.length) { compareBar.classList.remove("show"); return; }
+    if (!compareList.length) {
+      compareBar.classList.remove("show");
+      compareChips.innerHTML = "";
+      return;
+    }
     compareBar.classList.add("show");
     compareChips.innerHTML = compareList.map(id => {
       const c = CARS.find(x => x.id === id);
@@ -821,8 +846,10 @@
   document.getElementById("openCompareBtn").addEventListener("click", () => {
     if (compareList.length < 2) { showToast(currentLang === "en" ? "Select at least 2 cars to compare." : "Chọn ít nhất 2 mẫu xe để so sánh."); return; }
     const items = compareList.map(id => CARS.find(c => c.id === id));
+    const parseNum = (str) => parseInt(String(str).replace(/\D/g, ""), 10) || 0;
     const minPrice = Math.min(...items.map(c => c.priceVND));
     const maxPower = Math.max(...items.map(c => c.power));
+    const maxTorque = Math.max(...items.map(c => parseNum(c.torque)));
     const minAccel = Math.min(...items.map(c => c.accel));
     const maxTop = Math.max(...items.map(c => c.topSpeed));
 
@@ -830,7 +857,7 @@
     const rows = [
       [currentLang === "en" ? "List Price" : "Giá niêm yết", items.map(c => `<td class="${c.priceVND === minPrice ? "best-val" : ""}">${fmtVND(c.priceVND)}</td>`).join("")],
       [t("powerShort"), items.map(c => `<td class="${c.power === maxPower ? "best-val" : ""}">${c.power} hp</td>`).join("")],
-      ["Torque", items.map(c => `<td>${c.torque}</td>`).join("")],
+      [currentLang === "en" ? "Torque" : "Mô-men xoắn", items.map(c => `<td class="${parseNum(c.torque) === maxTorque ? "best-val" : ""}">${c.torque}</td>`).join("")],
       ["0–100 km/h", items.map(c => `<td class="${c.accel === minAccel ? "best-val" : ""}">${c.accel} s</td>`).join("")],
       [t("topPrefix"), items.map(c => `<td class="${c.topSpeed === maxTop ? "best-val" : ""}">${c.topSpeed} km/h</td>`).join("")],
       ["Powertrain", items.map(c => `<td>${c.powertrain}</td>`).join("")]

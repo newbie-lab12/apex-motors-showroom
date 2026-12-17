@@ -85,9 +85,9 @@ img { display: block; max-width: 100%; }
 }
 .nav-links a:hover { color: var(--accent); }
 
-/* 1-click Models Dropdown (VW-inspired) */
+/* 1-click Models Dropdown (VW-inspired, single-line wide layout) */
 .nav-dropdown {
-  position: absolute; top: 100%; left: 0; min-width: 260px; padding: 8px;
+  position: absolute; top: 100%; left: 0; min-width: 390px; padding: 8px;
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
   box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(6px);
   transition: all 0.2s var(--ease); z-index: 80;
@@ -97,11 +97,12 @@ img { display: block; max-width: 100%; }
 }
 .nav-drop-item {
   width: 100%; border: none; background: transparent; padding: 8px 11px; border-radius: 9px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  cursor: pointer; text-align: left; font-size: 0.78rem; color: var(--heading); transition: background 0.15s ease;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  cursor: pointer; text-align: left; font-size: 0.78rem; color: var(--heading);
+  white-space: nowrap; transition: background 0.15s ease;
 }
 .nav-drop-item:hover { background: var(--accent-soft); color: var(--accent); }
-.nav-drop-item span:last-child { font-size: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav-drop-item span:last-child { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
 .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
@@ -706,6 +707,23 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
 @media (max-width: 820px) {
   .car-grid, .detail-specs-grid, .form-row-2, .parts-grid-6, .vw-options-compact, .vw-cta-row { grid-template-columns: 1fr; }
   .vw-thumb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .section { padding: 64px 0; }
+  .vw-showcase-grid { padding: 18px; gap: 22px; }
+  .section { padding: 58px 0; }
   .compare-bar { flex-direction: column; align-items: stretch; }
+  .cutaway-viewport { min-height: 210px; }
+  .callout-pill { padding: 3px; border-width: 1.5px; }
+  .callout-pill span:not(.callout-num) { display: none; }
+  .callout-num { width: 22px; height: 22px; font-size: 0.68rem; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 14px; }
+  .brand { font-size: 0.82rem; letter-spacing: 0.1em; gap: 7px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .nav-actions { gap: 6px; }
+  .lang-toggle { display: none; }
+  .u447-wrap { width: 66px; height: 30px; }
+  .u447-b { transform: translate(-50%, -50%) scale(0.37); }
+  .u447-b:active { transform: translate(-50%, -50%) scale(0.35); }
+  .icon-pill { height: 34px; padding: 0 9px; font-size: 0.74rem; }
+  .menu-toggle { width: 34px; height: 34px; }
 }
