@@ -13,9 +13,13 @@ desktop.ini
 .idea/
 
 # Dependencies & build output
+.vercel/
 node_modules/
 dist/
 build/
 __pycache__/
 .venv/
 venv/
+
+.vercel
+.env*
